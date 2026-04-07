@@ -53,7 +53,7 @@ After every AI-suggested change:
 
 1. The change was read in full before being saved.
 2. For non-trivial logic, a corresponding test was added (see
-   `tests/backend/sessions.test.ts` and `tests/ai-service/test_retrieval.py`).
+   `backend/tests/sessions.test.ts` and `tests/ai-service/test_retrieval.py`).
 3. Domain rules (access/password routing, clarifying-question behavior,
    grounding) were spot-checked manually by running the chat UI and
    asking representative questions before declaring the feature done.

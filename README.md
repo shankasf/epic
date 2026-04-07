@@ -133,8 +133,8 @@ epic_vendor_faq_copilot/
 │       └── components/             # Sidebar, ChatArea, MessageBubble,
 │                                   # CitationChips, MetadataChips, ChatInput
 ├── kubernetes/                     # k3s manifests + deploy.sh (epic.callsphere.tech)
+├── backend/tests/                  # Vitest + supertest (backend integration)
 ├── tests/
-│   ├── backend/                    # Vitest + supertest
 │   └── ai-service/                 # pytest (no API calls — fully mocked)
 ├── start-dev.sh                    # one-shot local dev launcher
 ├── .env.example

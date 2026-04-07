@@ -11,8 +11,8 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import express from 'express';
 import request from 'supertest';
 import { PrismaClient } from '@prisma/client';
-import sessionsRouter from '../../backend/src/routes/sessions';
-import faqRouter from '../../backend/src/routes/faq';
+import sessionsRouter from '../src/routes/sessions';
+import faqRouter from '../src/routes/faq';
 
 const prisma = new PrismaClient();
 const app = express();

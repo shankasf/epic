@@ -7,7 +7,7 @@ covered, plus how to run them locally.
 
 | Layer       | Tooling                  | Lives in                          |
 |-------------|--------------------------|-----------------------------------|
-| Backend API | Vitest + supertest       | `tests/backend/`                  |
+| Backend API | Vitest + supertest       | `backend/tests/`                  |
 | Retrieval & agent routing | pytest (mocked OpenAI + DB) | `tests/ai-service/`     |
 | End-to-end domain behavior | Manual checklist        | This file (see below)             |
 
@@ -30,7 +30,7 @@ python3 -m venv venv
 ./venv/bin/pytest -q ../tests/ai-service
 ```
 
-## Backend test scenarios (`tests/backend/sessions.test.ts`)
+## Backend test scenarios (`backend/tests/sessions.test.ts`)
 
 | # | Scenario                                            | Asserts                                                                  |
 |---|-----------------------------------------------------|--------------------------------------------------------------------------|
