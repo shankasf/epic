@@ -28,32 +28,73 @@ Live deployment: **https://epic.callsphere.tech**
 - Asks a focused clarifying question when retrieval misses or the question
   is ambiguous, instead of fabricating an answer.
 
-## Architecture
+## Architecture at a glance
 
-```
-Frontend (Vite/React)   Backend (Express/Prisma)   AI Service (FastAPI)
-    :5173       --->       :3001            --->        :8084
-                              |                            |
-                              v                            v
-                    Postgres + pgvector            OpenAI Embeddings + Agents SDK
-                    (sessions, messages,           (search_faq tool, grounding)
-                     citations, FaqEntry)
+```mermaid
+flowchart LR
+    U([Support agent]) -->|chat question| FE[Frontend<br/>Vite + React<br/>:5173]
+    FE -->|POST /api/chat| BE[Backend<br/>Express + Prisma<br/>:3001]
+    BE -->|persist turns| DB[(Postgres + pgvector<br/>Session / Message /<br/>FaqEntry / Citation)]
+    BE -->|forward history| AI[AI Service<br/>FastAPI + Agents SDK<br/>:8084]
+    AI -->|search_faq tool| DB
+    AI -->|embed query / chat| OAI[(OpenAI API<br/>text-embedding-3-small<br/>gpt-4o-mini)]
+    AI -->|answer + citations<br/>+ memory flags| BE
+    BE -->|assistant message +<br/>grounded sources| FE
+    FE -->|render chips + badges| U
 ```
 
-- **Postgres + pgvector** holds everything. The `FaqEntry.embedding`
-  column is `vector(1536)`, indexed with IVFFlat for cosine similarity.
-- **Backend** (Express + Prisma) owns sessions, messages, and citations.
-  It is intentionally thin: it persists turns and forwards conversation
-  history to the AI service.
-- **AI Service** (FastAPI + OpenAI Agents SDK) owns retrieval and the
-  agent. The agent has one tool, `search_faq`, which embeds the query
-  with `text-embedding-3-small` and runs `embedding <=> $1::vector` in
-  pgvector. The agent's system prompt enforces routing rules,
-  clarifying-question rules, and grounding discipline.
-- **Frontend** (Vite + React + Tailwind) is a chat UI adapted from the
-  internal `small_migration` codebase, with file upload / voice input /
-  generated-output features removed and source-chip + memory-badge UI
-  added.
+- **Frontend** (Vite + React + Tailwind) — sidebar-driven chat UI with
+  source chips and memory / clarifying / no-strong-match badges on
+  every assistant turn.
+- **Backend** (Express + Prisma) — thin persistence layer. Owns
+  sessions, messages, and citations; forwards conversation history to
+  the AI service.
+- **AI Service** (FastAPI + OpenAI Agents SDK) — owns retrieval and
+  the agent. Its only tool is `search_faq`, which embeds the query
+  with `text-embedding-3-small` and runs `embedding <=> $1::vector`
+  in pgvector.
+- **Postgres + pgvector** — a single store for chat state AND the
+  `FaqEntry.embedding vector(1536)` column used for cosine similarity
+  search.
+
+## Per-turn request flow
+
+This is what happens on each chat message:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as Support agent
+    participant FE as Frontend
+    participant BE as Backend (Express)
+    participant DB as Postgres + pgvector
+    participant AI as AI Service (FastAPI)
+    participant OAI as OpenAI API
+
+    U->>FE: types a question
+    FE->>BE: POST /api/chat/:sessionId/messages
+    BE->>DB: save user message
+    BE->>DB: load prior turns (short-term memory)
+    BE->>AI: POST /ai/chat (message + history)
+    AI->>OAI: embed query (text-embedding-3-small)
+    OAI-->>AI: 1536-dim vector
+    AI->>DB: SELECT ... ORDER BY embedding <=> $1::vector LIMIT K
+    DB-->>AI: top-K FAQ entries + distances
+    AI->>OAI: agent run (gpt-4o-mini, tools, rules)
+    OAI-->>AI: answer + tool calls
+    AI-->>BE: response + citations + memory_used / clarifying / retrieval_miss
+    BE->>DB: save assistant message + citations
+    BE-->>FE: assistant message with grounded sources
+    FE-->>U: renders answer + source chips + badges
+```
+
+The agent's system prompt enforces three hard rules on every turn:
+1. **Access/password routing** — never invent reset steps; route to
+   Epic UserWeb recovery, security Q&A, or `vendorservices@epic.com`.
+2. **Clarify before guessing** — on retrieval miss or ambiguity, ask
+   ONE focused clarifying question instead of fabricating.
+3. **Ground every claim** — answers only use facts from retrieved FAQ
+   entries; if nothing matches, say so out loud.
 
 ## Why pgvector and not JSON
 
