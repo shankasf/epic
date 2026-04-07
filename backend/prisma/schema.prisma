@@ -1,0 +1,81 @@
+// Epic Vendor Services FAQ Copilot - Prisma schema
+//
+// pgvector is enabled via the "postgresqlExtensions" preview feature.
+// The FaqEntry.embedding column is declared as Unsupported("vector(1536)")
+// because Prisma's typed client cannot represent pgvector natively;
+// similarity queries are performed via $queryRaw using the cosine
+// distance operator (<=>) provided by the pgvector extension.
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+// A chat conversation. Memory persistence works at the session level:
+// every assistant turn sees the prior turns of the same session.
+model Session {
+  id        String    @id @default(uuid())
+  name      String    @default("New Chat")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+}
+
+// One turn in a conversation. `metadata` carries auxiliary signals returned
+// by the AI service for the assistant turn:
+//   { memory_used: bool, clarifying: bool, retrieval_miss: bool }
+// User turns leave it null.
+model Message {
+  id        String           @id @default(uuid())
+  sessionId String
+  session   Session          @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role      String // "user" | "assistant"
+  content   String           @db.Text
+  metadata  Json?
+  createdAt DateTime         @default(now())
+  citations MessageCitation[]
+
+  @@index([sessionId])
+}
+
+// A single FAQ knowledge-base entry. The `embedding` column is the vector
+// of question + answer text used for semantic retrieval. We do NOT store
+// embeddings inside a JSON blob — pgvector gives us proper indexing and
+// distance operators.
+model FaqEntry {
+  id          String                       @id
+  section     String
+  title       String
+  url         String
+  question    String                       @db.Text
+  answer      String                       @db.Text
+  embedding   Unsupported("vector(1536)")?
+  createdAt   DateTime                     @default(now())
+  updatedAt   DateTime                     @updatedAt
+  citations   MessageCitation[]
+
+  @@index([section])
+}
+
+// Records which FAQ entry grounded which assistant message, with the
+// retrieval score. Used to render source chips in the UI and to power
+// the "show source grounding" requirement from the spec.
+model MessageCitation {
+  id         String   @id @default(uuid())
+  messageId  String
+  message    Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  faqEntryId String
+  faqEntry   FaqEntry @relation(fields: [faqEntryId], references: [id], onDelete: Cascade)
+  score      Float
+  rank       Int
+  createdAt  DateTime @default(now())
+
+  @@unique([messageId, faqEntryId])
+  @@index([messageId])
+}

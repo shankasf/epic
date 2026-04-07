@@ -1,0 +1,134 @@
+{
+  "source_note": "Hand-curated FAQ-style entries grounded in publicly visible content on https://vendorservices.epic.com/. The /FAQ/Index page itself is currently empty ('There are no questions available. Please check back later.'), so each entry below is authored from facts visible on the Vendor Services landing page, the Privacy/Resources page, and the public navigation. All citations point to the actual public URL the fact was drawn from. Nothing here was copied from blogs, third-party tutorials, or unofficial repos.",
+  "fetched_on": "2026-04-07",
+  "entries": [
+    {
+      "id": "vs-001",
+      "section": "Sign-In and Access",
+      "title": "How do I sign in to Epic Vendor Services?",
+      "url": "https://vendorservices.epic.com/",
+      "question": "How do I sign in to my Epic Vendor Services account?",
+      "answer": "Epic Vendor Services supports two sign-in paths from the landing page: (1) sign in with an Epic UserWeb account, or (2) sign in with a Vendor Services account. If your organization already has UserWeb credentials, those credentials can be reused for Vendor Services. Choose the option that matches the account you originally registered with."
+    },
+    {
+      "id": "vs-002",
+      "section": "Sign-In and Access",
+      "title": "I forgot my password — how do I reset it?",
+      "url": "https://vendorservices.epic.com/",
+      "question": "How do I reset my Vendor Services password?",
+      "answer": "Password resets are not handled inside this support copilot. If you signed in with an Epic UserWeb account, recover that credential through Epic UserWeb. If you signed in with a Vendor Services account, account recovery uses the security question and answer you set during registration; if that does not work, contact Epic at vendorservices@epic.com. Do not paste your current password or security answer into this chat."
+    },
+    {
+      "id": "vs-003",
+      "section": "Sign-In and Access",
+      "title": "How do I request access for a new teammate?",
+      "url": "https://vendorservices.epic.com/",
+      "question": "How does someone on my team request access to Vendor Services?",
+      "answer": "Each new user must register their own Vendor Services account or use their existing Epic UserWeb credentials to sign in. The platform integrates with UserWeb so a teammate who already has UserWeb access can use those credentials directly. For organization-level access questions, your account administrator should reach out to vendorservices@epic.com."
+    },
+    {
+      "id": "vs-004",
+      "section": "Account Registration",
+      "title": "What information is collected when I register?",
+      "url": "https://vendorservices.epic.com/Resources/Privacy",
+      "question": "What information do I have to provide when I register for a Vendor Services account?",
+      "answer": "Registration collects your name, business details (legal name, business email, address, state and country of incorporation, website URL), phone number, a security question and answer used for account recovery, information about your products, and payment method details where applicable. Epic uses this information to provision platform access, manage your account, resolve technical issues, and share vendor contact info with Epic customers interested in listed applications."
+    },
+    {
+      "id": "vs-005",
+      "section": "Account Registration",
+      "title": "Who can sign up as a vendor?",
+      "url": "https://vendorservices.epic.com/",
+      "question": "Who is eligible to create a Vendor Services account?",
+      "answer": "Vendor Services is intended for developers and companies building products that integrate with Epic software. The landing page invites developers to join Vendor Services for 'access to Epic support and other optional benefits,' including integration technology, expanded testing sandboxes, and technical assistance from Epic experts. If you are unsure whether your use case qualifies, contact vendorservices@epic.com before registering."
+    },
+    {
+      "id": "vs-006",
+      "section": "Support Channels",
+      "title": "How do I contact Epic support directly?",
+      "url": "https://vendorservices.epic.com/",
+      "question": "What is the best way to contact Epic Vendor Services support?",
+      "answer": "The primary contact channel for Vendor Services questions is vendorservices@epic.com. Epic also provides a contact form embedded in the Vendor Services site footer. For members who are entitled to technical support, assistance is delivered through the Sherlock platform. Epic's mailing address is 1979 Milky Way, Verona, WI 53593."
+    },
+    {
+      "id": "vs-007",
+      "section": "Support Channels",
+      "title": "What is Sherlock and how do I use it?",
+      "url": "https://vendorservices.epic.com/Resources/Privacy",
+      "question": "What is the Sherlock platform mentioned in the Vendor Services privacy page?",
+      "answer": "Sherlock is the platform Epic uses to deliver technical support to Vendor Services members. Members who are entitled to support can open and track support requests through Sherlock. If you are unsure whether your account has Sherlock entitlement, confirm with your Vendor Services administrator or email vendorservices@epic.com."
+    },
+    {
+      "id": "vs-008",
+      "section": "APIs and Sandboxes",
+      "title": "Where do I find Epic's open APIs?",
+      "url": "https://vendorservices.epic.com/OpenEpicAPIs",
+      "question": "How do I access Epic's open APIs and developer documentation?",
+      "answer": "Open Epic APIs are available from the 'Find Resources' menu on Vendor Services under 'open.epic APIs' (vendorservices.epic.com/OpenEpicAPIs). Vendor Services members get expanded access to integration technology, additional documentation, and a larger testing sandbox than the public open.epic surface."
+    },
+    {
+      "id": "vs-009",
+      "section": "APIs and Sandboxes",
+      "title": "What sandboxes are available?",
+      "url": "https://vendorservices.epic.com/",
+      "question": "What testing sandboxes can I use as a Vendor Services member?",
+      "answer": "Vendor Services advertises 'Technology, Sandboxes, and Tools' as a member benefit, including 'integration technology for your use case and access to additional documentation and expanded testing sandbox.' Specific sandbox names, scopes, and provisioning steps depend on your product type — confirm the appropriate sandbox with Epic by emailing vendorservices@epic.com or opening a request in Sherlock."
+    },
+    {
+      "id": "vs-010",
+      "section": "Showroom and Listings",
+      "title": "What is the Epic Showroom?",
+      "url": "https://showroom.epic.com/",
+      "question": "What is the Showroom and how does my product get listed there?",
+      "answer": "The Epic Showroom (showroom.epic.com, reachable from the Vendor Services 'Showroom' navigation link) is Epic's public catalog for discovering services and products that are compatible with Epic. Vendors who want their product listed should contact Epic through Vendor Services; Epic uses the contact information you provide at registration to share your details with Epic customers interested in listed applications."
+    },
+    {
+      "id": "vs-011",
+      "section": "Showroom and Listings",
+      "title": "How do I update my Showroom listing?",
+      "url": "https://showroom.epic.com/",
+      "question": "I need to update the description, contact info, or screenshots on my Showroom listing — how?",
+      "answer": "Listing edits are managed through your Vendor Services account, not by editing the Showroom site directly. Sign in to Vendor Services, locate your product entry, and submit the change. If the field you need to update is not editable in the UI, email vendorservices@epic.com with your account name, the product, and the exact change requested."
+    },
+    {
+      "id": "vs-012",
+      "section": "Billing and Payments",
+      "title": "Where do I update my payment method?",
+      "url": "https://vendorservices.epic.com/Resources/Privacy",
+      "question": "How do I update or change the payment method on my Vendor Services account?",
+      "answer": "Payment method details are collected at registration when applicable and are stored as part of your Vendor Services account record. Update them through your account settings inside Vendor Services. Do not send full card numbers over email or paste them into this chat — if the in-app form is unavailable, contact vendorservices@epic.com to request an alternate secure channel."
+    },
+    {
+      "id": "vs-013",
+      "section": "Privacy and Data",
+      "title": "How does Epic protect data in transit?",
+      "url": "https://vendorservices.epic.com/Resources/Privacy",
+      "question": "How is data protected when I use Vendor Services?",
+      "answer": "Vendor Services transmits data over encrypted connections; you can verify this by confirming the URL starts with 'https'. Epic restricts employee access to Vendor Services data to support, development, and IT operations staff who are bound by confidentiality requirements. Epic uses the data you provide to operate the platform, resolve technical issues, share vendor contact information with interested Epic customers, and improve services."
+    },
+    {
+      "id": "vs-014",
+      "section": "Events and Community",
+      "title": "What is the Open@Epic Conference?",
+      "url": "https://vendorservices.epic.com/",
+      "question": "How do I learn about the Open@Epic conference?",
+      "answer": "Open@Epic Conference is listed under the 'Jump To' navigation on Vendor Services as an external link. The Vendor Services landing page also highlights 'Opportunities to Collaborate' and 'Network with others working on the Epic platform' as a member benefit. For dates, registration, and agenda, follow the Open@Epic Conference link from the Vendor Services site."
+    },
+    {
+      "id": "vs-015",
+      "section": "Events and Community",
+      "title": "Where is Technology Guidance documentation?",
+      "url": "https://vendorservices.epic.com/",
+      "question": "I was told to read Epic's 'Technology Guidance' — where is it?",
+      "answer": "'Technology Guidance' is listed under the 'Jump To' navigation menu on the Vendor Services site as an external link. It is hosted outside the Vendor Services portal itself. If you cannot access the link, confirm whether the resource requires UserWeb authentication; if so, sign in with your UserWeb credentials first."
+    },
+    {
+      "id": "vs-016",
+      "section": "Reporting and Account Health",
+      "title": "Can I see usage reports for my account?",
+      "url": "https://vendorservices.epic.com/",
+      "question": "Where do I find reporting on my Vendor Services account activity?",
+      "answer": "Epic states that it 'tracks metrics and improves services' as part of platform operation, but the public Vendor Services site does not document a self-serve reporting dashboard. If you need usage data for your account or product, request it through Sherlock (if your account has support entitlement) or email vendorservices@epic.com with the specific metrics, time range, and product you need reported."
+    }
+  ]
+}
